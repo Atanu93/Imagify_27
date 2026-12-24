@@ -29,7 +29,10 @@ app.use(helmet());
 // CORS configuration
 const allowedOrigins = [
     "http://localhost:5173",
-];
+    "https://imagify-27.vercel.app",
+    process.env.FRONTEND_URL,
+].filter(Boolean);
+
 
 app.use(
     cors({
