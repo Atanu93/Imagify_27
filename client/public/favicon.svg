@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Background gradient -->
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#222228"/>
+      <stop offset="100%" stop-color="#121216"/>
+    </radialGradient>
+
+    <!-- Glow filter for text -->
+    <filter id="textGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Soft shadow for petals -->
+    <filter id="petalShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="2" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded background -->
+  <rect x="20" y="20" width="984" height="984" rx="200" ry="200" fill="url(#bgGrad)"/>
+
+  <!-- Center point -->
+  <circle cx="512" cy="420" r="35" fill="#1a1a1f"/>
+
+  <!-- Petal 1 - Teal (top-right) -->
+  <path d="M 512 420 
+           Q 560 320, 620 280 
+           Q 650 260, 670 290 
+           Q 680 320, 640 360 
+           Q 580 400, 512 420 Z" 
+        fill="#2da0aa" filter="url(#petalShadow)"/>
+
+  <!-- Petal 2 - Amber (right) -->
+  <path d="M 512 420 
+           Q 620 420, 700 400 
+           Q 740 390, 740 430 
+           Q 730 460, 680 470 
+           Q 600 480, 512 420 Z" 
+        fill="#ffaa3c" filter="url(#petalShadow)"/>
+
+  <!-- Petal 3 - Orange (bottom-right) -->
+  <path d="M 512 420 
+           Q 580 500, 620 560 
+           Q 640 590, 610 610 
+           Q 580 620, 550 580 
+           Q 520 520, 512 420 Z" 
+        fill="#f08232" filter="url(#petalShadow)"/>
+
+  <!-- Petal 4 - Cream (bottom-left) -->
+  <path d="M 512 420 
+           Q 440 520, 400 580 
+           Q 380 610, 350 590 
+           Q 330 560, 360 520 
+           Q 400 470, 512 420 Z" 
+        fill="#f0d2a0" filter="url(#petalShadow)"/>
+
+  <!-- Petal 5 - Green (left) -->
+  <path d="M 512 420 
+           Q 400 420, 320 440 
+           Q 280 450, 280 410 
+           Q 290 380, 340 370 
+           Q 420 360, 512 420 Z" 
+        fill="#3caa82" filter="url(#petalShadow)"/>
+
+  <!-- Petal 6 - Teal (top-left) -->
+  <path d="M 512 420 
+           Q 440 320, 400 260 
+           Q 380 230, 410 210 
+           Q 440 200, 470 240 
+           Q 500 300, 512 420 Z" 
+        fill="#2da0aa" filter="url(#petalShadow)"/>
+
+  <!-- Inner ring accent -->
+  <circle cx="512" cy="420" r="45" fill="none" stroke="#333" stroke-width="2" opacity="0.5"/>
+
+  <!-- SnapSynth text -->
+  <text x="512" y="780" 
+        font-family="DejaVu Sans, Arial, sans-serif" 
+        font-size="100" 
+        font-weight="bold" 
+        fill="#ffffff" 
+        text-anchor="middle"
+        filter="url(#textGlow)">SnapSynth</text>
+
+  <!-- Subtle underline accent -->
+  <line x1="360" y1="810" x2="664" y2="810" stroke="#ffaa3c" stroke-width="3" opacity="0.6" stroke-linecap="round"/>
+</svg>
