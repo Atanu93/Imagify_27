@@ -25,21 +25,6 @@ const FEATURES = [
     },
 ];
 
-const STATS = [
-    {
-        value: "1M+",
-        label: "Images Generated",
-    },
-    {
-        value: "50K+",
-        label: "Active Users",
-    },
-    {
-        value: "99.9%",
-        label: "Uptime",
-    },
-];
-
 /* --------------------------------------------------
    Background Effects
 -------------------------------------------------- */
@@ -221,7 +206,7 @@ const PreviewImage = ({ shouldReduceMotion }) => {
                         absolute
                         -inset-4
                         rounded-3xl
-                        bg-gradient-to-r
+                        bg-linear-to-r
                         from-blue-500/20
                         to-purple-500/20
                         blur-xl
@@ -301,48 +286,6 @@ const FeatureTags = ({ shouldReduceMotion }) => {
 };
 
 /* --------------------------------------------------
-   Stats
--------------------------------------------------- */
-
-const Stats = ({ shouldReduceMotion }) => {
-    return (
-        <motion.dl
-            initial={
-                shouldReduceMotion
-                    ? false
-                    : { opacity: 0 }
-            }
-            whileInView={
-                shouldReduceMotion
-                    ? undefined
-                    : { opacity: 1 }
-            }
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ delay: 0.3 }}
-            className="
-                mt-10
-                flex
-                flex-wrap
-                gap-x-10
-                gap-y-6
-            "
-        >
-            {STATS.map(({ value, label }) => (
-                <div key={label}>
-                    <dt className="text-sm text-gray-500">
-                        {label}
-                    </dt>
-
-                    <dd className="mt-1 text-2xl font-bold">
-                        {value}
-                    </dd>
-                </div>
-            ))}
-        </motion.dl>
-    );
-};
-
-/* --------------------------------------------------
    Main Content
 -------------------------------------------------- */
 
@@ -377,7 +320,7 @@ const DescriptionContent = ({ shouldReduceMotion }) => {
                 <span
                     className="
                         block
-                        bg-gradient-to-r
+                        bg-linear-to-r
                         from-blue-600
                         to-purple-600
                         bg-clip-text
@@ -390,7 +333,7 @@ const DescriptionContent = ({ shouldReduceMotion }) => {
 
             <div className="mt-6 space-y-4 text-gray-600">
                 <p className="leading-8">
-                    Easily bring your ideas to life with our free AI
+                    Easily bring your ideas to life with our AI
                     image generator. Whether you need stunning
                     visuals, unique imagery, or creative artwork,
                     our tool transforms your text into eye-catching
@@ -407,10 +350,6 @@ const DescriptionContent = ({ shouldReduceMotion }) => {
             </div>
 
             <FeatureTags
-                shouldReduceMotion={shouldReduceMotion}
-            />
-
-            <Stats
                 shouldReduceMotion={shouldReduceMotion}
             />
         </motion.div>
