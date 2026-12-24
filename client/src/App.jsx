@@ -9,6 +9,8 @@ import ResultFooter from "./components/ResultFooter";
 import Login from "./components/Login";
 import ProtectedRoute from "./components/ProtectedRoute";
 
+import NotFound from "./pages/NotFound";
+
 import { AppContext } from "./context/AppContext";
 
 // Lazy-loaded pages
@@ -105,6 +107,9 @@ const App = () => {
               </ProtectedRoute>
             }
           />
+
+          {/* Catch-all route for 404 */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
 
